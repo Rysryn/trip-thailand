@@ -7,6 +7,7 @@ import { DaysScreen } from './screens/DaysScreen';
 import { MapScreen } from './screens/MapScreen';
 import { ExploreScreen } from './screens/ExploreScreen';
 import { MoreScreen } from './screens/MoreScreen';
+import { PasswordGate } from './components/PasswordGate';
 
 const Screen: React.FC = () => {
   const { section } = useRoute();
@@ -20,11 +21,13 @@ const Screen: React.FC = () => {
 };
 
 export const App: React.FC = () => (
-  <TripProvider>
-    <AppShell>
-      <Screen />
-    </AppShell>
-  </TripProvider>
+  <PasswordGate>
+    <TripProvider>
+      <AppShell>
+        <Screen />
+      </AppShell>
+    </TripProvider>
+  </PasswordGate>
 );
 
 export default App;
