@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #E2E8EE;
+    color: #0F2036;
+    font-family: 'Sarabun', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+
+  /* Keyboard focus is always visible */
+  :focus-visible {
+    outline: 3px solid #0C8A99;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: #F6BE2C;
+    color: #0F2036;
+  }
+
+  input[type="checkbox"] {
+    accent-color: #0F2036;
+  }
+
+  input[type="range"] {
+    accent-color: #0F2036;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Controls ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded px-3.5 py-2 text-sm font-semibold leading-none
+           transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none;
+    min-height: 40px;
+  }
+
+  .btn-primary {
+    @apply bg-ink-900 text-white hover:bg-ink-700;
+  }
+
+  .btn-signal {
+    @apply bg-saffron-400 text-ink-900 hover:bg-saffron-300;
+  }
+
+  .btn-quiet {
+    @apply border border-ink-300 bg-white text-ink-800 hover:bg-ink-50;
+  }
+
+  .btn-ghost {
+    @apply text-ink-700 hover:bg-ink-100;
+  }
+
+  .btn-icon {
+    @apply inline-flex items-center justify-center rounded text-ink-700 hover:bg-ink-100 transition-colors duration-150;
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Segmented / tab buttons: the active one is a solid ink block */
+  .tab {
+    @apply inline-flex items-center gap-2 whitespace-nowrap rounded px-3.5 py-2 text-sm font-semibold
+           text-ink-700 transition-colors duration-150 hover:bg-ink-100;
+    min-height: 40px;
+  }
+
+  .tab[aria-pressed="true"],
+  .tab[aria-selected="true"],
+  .tab[aria-current="page"] {
+    @apply bg-ink-900 text-white hover:bg-ink-900;
+  }
+
+  /* ---------- Form fields ---------- */
+  .field {
+    @apply w-full rounded border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900
+           placeholder:text-ink-400 focus-visible:border-gulf-600;
+    min-height: 40px;
+  }
+
+  .field-label {
+    @apply mb-1 block text-sm font-semibold text-ink-700;
+  }
+
+  /* ---------- Surfaces ---------- */
+  .panel {
+    @apply rounded-lg border border-ink-200 bg-white;
+  }
+
+  .panel-flat {
+    @apply rounded-lg bg-chalk-100;
+  }
+
+  /* ---------- Line badges: the city colour system ---------- */
+  .line-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold leading-snug text-white;
+  }
+
+  .line-bangkok { @apply bg-taxi-600; }
+  .line-pattaya { @apply bg-gulf-600; }
+  .line-bangsaen { @apply bg-pine-600; }
+  .line-siracha { @apply bg-mangosteen-600; }
+  .line-general { @apply bg-ink-800; }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-ink-100 px-2.5 py-0.5 text-xs font-semibold text-ink-700;
+  }
+
+  /* ---------- Overlays ---------- */
+  /* Dialogs rise from the bottom edge on phones and centre on larger screens */
+  .scrim {
+    @apply fixed inset-0 z-50 flex items-end justify-center bg-ink-900/60 sm:items-center sm:p-4;
+  }
+
+  .dialog {
+    @apply w-full animate-pop rounded-t-lg bg-white shadow-lift sm:rounded-lg;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 32, 54, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 32, 54, 0.5);
+}
+
+/* Leaflet pins */
+.custom-editorial-marker {
+  background: transparent;
+  border: none;
+}
+
+/* Print: the current screen on plain paper, without navigation or controls */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html, body {
+    background-color: white !important;
+    color: black !important;
+  }
+
+  header, nav, button, input[type="range"], .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    padding-bottom: 0 !important;
+  }
+
+  article, li {
+    break-inside: avoid;
+  }
+}
